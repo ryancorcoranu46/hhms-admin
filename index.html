@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -10,223 +11,248 @@
   <title>HHMS Admin</title>
 
   <meta name="theme-color" content="#087987">
-  <meta name="background-color" content="#000000">
+  <meta name="background-color" content="#087987">
 
+  <!-- iPhone / iPad Web App -->
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="HHMS Admin">
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent"
+  >
+  <meta
+    name="apple-mobile-web-app-title"
+    content="HHMS Admin"
+  >
 
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <!-- Android / PWA -->
+  <meta
+    name="mobile-web-app-capable"
+    content="yes"
+  >
+
+  <link
+    rel="manifest"
+    href="./manifest.webmanifest"
+  >
+
+  <!-- Icons -->
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="./icon-180.png"
+  >
+
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="192x192"
+    href="./icon-192.png"
+  >
+
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="512x512"
+    href="./icon-512.png"
+  >
 
   <style>
     :root {
-      --teal:#087987;
-      --teal-dark:#05616c;
-      --purple:#4d3d54;
-      --ink:#272329;
-      --paper:#f5f4f2;
+      --teal: #087987;
+      --teal-dark: #05616c;
     }
 
     * {
-      box-sizing:border-box;
+      box-sizing: border-box;
     }
 
     html,
     body {
-      margin:0;
-      width:100%;
-      height:100%;
-      overflow:hidden;
-      background:var(--paper);
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      overflow: hidden;
+      background: var(--teal);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
     }
 
     body {
-      position:fixed;
-      inset:0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+
+      background:
+        linear-gradient(
+          145deg,
+          var(--teal-dark),
+          var(--teal)
+        );
     }
 
-    #app-frame {
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      border:0;
-      display:block;
-      background:var(--paper);
-    }
-
-    #loading {
-      position:absolute;
-      inset:0;
-      z-index:5;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      flex-direction:column;
-      gap:14px;
-      background:linear-gradient(145deg,var(--teal-dark),var(--teal));
-      color:#fff;
-      transition:opacity .25s ease;
-    }
-
-    #loading.hidden {
-      opacity:0;
-      pointer-events:none;
+    .launch-screen {
+      width: 100%;
+      text-align: center;
+      color: white;
+      padding: 32px;
     }
 
     .logo {
-      width:116px;
-      height:116px;
-      border-radius:25px;
-      object-fit:cover;
-      box-shadow:0 14px 34px rgba(0,0,0,.25);
+      display: block;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 22px;
+
+      border-radius: 30px;
+      object-fit: cover;
+
+      box-shadow:
+        0 18px 45px
+        rgba(0, 0, 0, 0.28);
     }
 
-    .title {
-      font-family:Georgia,"Times New Roman",serif;
-      font-size:28px;
-      font-weight:700;
+    h1 {
+      margin: 0 0 7px;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 30px;
+      line-height: 1.1;
     }
 
-    .sub {
-      font-size:12px;
-      color:rgba(255,255,255,.82);
+    .subtitle {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.82;
     }
 
-    #error {
-      position:absolute;
-      inset:0;
-      z-index:10;
-      display:none;
-      align-items:center;
-      justify-content:center;
-      padding:24px;
-      background:var(--paper);
-      color:var(--ink);
-      text-align:center;
+    .loading {
+      width: 36px;
+      height: 36px;
+
+      margin:
+        28px auto 0;
+
+      border:
+        4px solid
+        rgba(255,255,255,.25);
+
+      border-top-color:
+        white;
+
+      border-radius:
+        50%;
+
+      animation:
+        spin .8s linear infinite;
     }
 
-    #error.show {
-      display:flex;
-    }
-
-    .error-card {
-      max-width:420px;
-      width:100%;
-      background:#fff;
-      border-radius:18px;
-      padding:22px;
-      box-shadow:0 12px 35px rgba(0,0,0,.12);
-    }
-
-    .error-card h2 {
-      margin:0 0 10px;
-      color:var(--purple);
-    }
-
-    .error-card p {
-      margin:0 0 16px;
-      line-height:1.5;
-      color:#6f6872;
-      font-size:14px;
-    }
-
-    .error-card button {
-      width:100%;
-      min-height:50px;
-      border:0;
-      border-radius:13px;
-      background:var(--teal);
-      color:#fff;
-      font-weight:800;
-      font-size:15px;
+    @keyframes spin {
+      to {
+        transform:
+          rotate(360deg);
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <div id="loading">
-    <img class="logo" src="./icon-180.png" alt="Hawk Hollow Guardians">
-    <div class="title">HHMS Admin</div>
-    <div class="sub">Opening Admin Walkthroughs…</div>
-  </div>
+  <main class="launch-screen">
 
-  <iframe
-    id="app-frame"
-    title="HHMS Admin Walkthroughs"
-    src="https://script.google.com/a/macros/u-46.org/s/AKfycbwG8odMroHVuiXhsXNnGe44ngnVmfNpMfdXsv4SXPCMAM3OJOALW4rrS5iu36QK8UUJ/exec?view=mobile"
-    allow="clipboard-read; clipboard-write"
-  ></iframe>
+    <img
+      src="./icon-512.png"
+      alt="Hawk Hollow Guardians"
+      class="logo"
+    >
 
-  <div id="error">
-    <div class="error-card">
-      <h2>Unable to Open HHMS Admin</h2>
-      <p>
-        If Google sign-in is blocking the embedded app, open the walkthrough
-        once in Safari or Chrome, sign in with your U-46 account, then return
-        to HHMS Admin.
-      </p>
-      <button id="open-browser" type="button">
-        Open HHMS Admin in Browser
-      </button>
-    </div>
-  </div>
+    <h1>
+      HHMS Admin
+    </h1>
+
+    <p class="subtitle">
+      Admin Walkthroughs
+    </p>
+
+    <div class="loading"></div>
+
+  </main>
+
 
   <script>
-    const APP_URL = "https://script.google.com/a/macros/u-46.org/s/AKfycbwG8odMroHVuiXhsXNnGe44ngnVmfNpMfdXsv4SXPCMAM3OJOALW4rrS5iu36QK8UUJ/exec?view=mobile";
 
-    const frame =
-      document.getElementById('app-frame');
+    const HHMS_ADMIN_URL =
+      'https://script.google.com/a/macros/u-46.org/s/AKfycbwG8odMroHVuiXhsXNnGe44ngnVmfNpMfdXsv4SXPCMAM3OJOALW4rrS5iu36QK8UUJ/exec?view=mobile';
 
-    const loading =
-      document.getElementById('loading');
 
-    const error =
-      document.getElementById('error');
-
-    frame.addEventListener(
-      'load',
-      function() {
-        window.setTimeout(
-          function() {
-            loading.classList.add('hidden');
-          },
-          450
-        );
-      }
-    );
-
-    document
-      .getElementById('open-browser')
-      .addEventListener(
-        'click',
-        function() {
-          window.location.href = APP_URL;
-        }
-      );
+    /*
+     * Launch the real HHMS Admin application
+     * as the TOP-LEVEL page.
+     *
+     * No iframe.
+     * No embedded Google authentication.
+     */
 
     window.setTimeout(
       function() {
-        if (!loading.classList.contains('hidden')) {
-          loading.classList.add('hidden');
-        }
+
+        window.location.replace(
+          HHMS_ADMIN_URL
+        );
+
       },
-      5000
+      900
     );
 
-    if ('serviceWorker' in navigator) {
+
+    /*
+     * Keep PWA shell registered.
+     */
+
+    if (
+      'serviceWorker' in navigator
+    ) {
+
       window.addEventListener(
         'load',
         function() {
-          navigator.serviceWorker.register('./service-worker.js');
+
+          navigator
+            .serviceWorker
+            .register(
+              './service-worker.js'
+            )
+            .catch(
+              function(error) {
+
+                console.log(
+                  'Service worker:',
+                  error
+                );
+
+              }
+            );
+
         }
       );
+
     }
+
   </script>
 
 </body>
